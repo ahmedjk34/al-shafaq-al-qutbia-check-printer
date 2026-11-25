@@ -1,0 +1,42 @@
+{
+  "name": "ajib-cheque-printer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "lint": "eslint src tests e2e",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19",
+    "react-dom": "^19",
+    "jspdf": "^4.2.0"
+  },
+  "devDependencies": {
+    "vite": "^7",
+    "@vitejs/plugin-react": "^5",
+    "typescript": "~5.9.3",
+    "tailwindcss": "^4",
+    "@tailwindcss/vite": "^4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/node": "^24",
+    "vitest": "4.1.10",
+    "@vitest/coverage-v8": "4.1.10",
+    "jsdom": "^27",
+    "@testing-library/react": "^16",
+    "@testing-library/user-event": "^14",
+    "@testing-library/jest-dom": "^6",
+    "@playwright/test": "1.63.0",
+    "pdfjs-dist": "^5",
+    "eslint": "^9",
+    "typescript-eslint": "^8"
+  }
+}

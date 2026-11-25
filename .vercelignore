@@ -1,0 +1,12 @@
+# Upload only the static application's build inputs.
+*
+!src/
+!src/**
+!public/
+!public/**
+!index.html
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!.nvmrc
