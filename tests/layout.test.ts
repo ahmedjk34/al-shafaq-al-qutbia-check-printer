@@ -75,3 +75,19 @@ it('maps page-axis offsets after rotation and detects off-page A5 placement', ()
   s.a5X = 145
   expect(layout(values, s, measure).errors).toContain('dinars')
 })
+
+it.each(['37954', '0', '999999999'])(
+  'fits #%s# in the dinar cell with the saved A5 placement',
+  (dinars) => {
+    const settings = { ...defaults(), mode: 'a5' as const, a5Y: -22.5 }
+    const { runs, errors } = layout({ ...values, dinars }, settings, measure)
+    expect(errors).toEqual([])
+    const run = runs.find((r) => r.id === 'dinars')!
+    expect(run.text).toBe(`#${dinars}#`)
+    expect(runs.find((r) => r.id === 'fils')?.text).toBe('005')
+    const center = run.x + measure(run.text, run.size, run.direction).width / 2
+    expect(pageGeometry(settings).point(center, run.y)[1]).toBeCloseTo(
+      (((673 + 846) / 2) * 165) / 950,
+    )
+  },
+)

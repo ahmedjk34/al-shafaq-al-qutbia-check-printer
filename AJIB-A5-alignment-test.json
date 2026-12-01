@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "width": 165,
+  "height": 80,
+  "x": 0,
+  "y": 0,
+  "font": 0,
+  "rotation": 90,
+  "mode": "a5",
+  "a5X": 0,
+  "a5Y": -22.5,
+  "fields": {
+    "date": {
+      "x": 0,
+      "y": 0,
+      "font": 0
+    },
+    "name": {
+      "x": 0,
+      "y": 0,
+      "font": 0
+    },
+    "words": {
+      "x": 0,
+      "y": 0,
+      "font": 0
+    },
+    "dinars": {
+      "x": 0,
+      "y": 0,
+      "font": 0
+    },
+    "fils": {
+      "x": 0,
+      "y": 0,
+      "font": 0
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { defaults } from '../src/settings'
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
@@ -220,6 +221,13 @@ test('requests native printing with only the calibrated ink and keeps the draft'
   browserName,
 }) => {
   await page.goto('/')
+  const profile = { ...defaults(), mode: 'a5', a5Y: -22.5 }
+  await page.evaluate(
+    (settings) =>
+      localStorage.setItem('ajib.calibration.v1', JSON.stringify(settings)),
+    profile,
+  )
+  await page.reload()
   await page.getByRole('button', { name: 'English' }).click()
   await page.getByLabel('Beneficiary').fill('Example Company')
   await page.getByLabel('Amount (JOD)').fill('1,234,567.890')
@@ -241,8 +249,8 @@ test('requests native printing with only the calibrated ink and keeps the draft'
     const pdf = await getDocument({ data: new Uint8Array(bytes) }).promise
     expect(pdf.numPages).toBe(1)
     const sheet = await pdf.getPage(1)
-    expect(Math.abs((sheet.view[2] * 25.4) / 72 - 80)).toBeLessThan(0.5)
-    expect(Math.abs((sheet.view[3] * 25.4) / 72 - 165)).toBeLessThan(0.5)
+    expect(Math.abs((sheet.view[2] * 25.4) / 72 - 148)).toBeLessThan(0.5)
+    expect(Math.abs((sheet.view[3] * 25.4) / 72 - 210)).toBeLessThan(0.5)
     expect((await sheet.getTextContent()).items).toHaveLength(0)
     await pdf.destroy()
   }

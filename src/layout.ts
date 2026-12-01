@@ -77,8 +77,9 @@ export function layout(values: Values, s: Settings, measure: Measure) {
     270: [-s.y, s.x],
   }[s.rotation]
   for (const id of fieldIds) {
-    const text = values[id].trim()
-    if (!text) continue
+    const value = values[id].trim()
+    if (!value) continue
+    const text = id === 'dinars' ? `#${value}#` : value
     const boxes = regions[id].map(([l, t, r, b]) => [
       (l * s.width) / 950,
       (t * s.height) / 476,
